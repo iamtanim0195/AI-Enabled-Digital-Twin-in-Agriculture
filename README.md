@@ -1,12 +1,17 @@
-# AI-Enabled-Digital-Twin-in-Agriculture
+# PlantTwin AI: AI-Enabled Digital Twin in Agriculture
 
-## Deployment
+# Overview
+PlantTwin AI is an IoT- and AI-powered Digital Twin platform designed to create a real-time virtual replica of an agricultural field (demonstrated with a papaya garden). By connecting physical farm sensors to an interactive 3D simulation environment, the system enables farmers and researchers to monitor crop conditions, automate irrigation, detect plant diseases early, and run virtual experiments without risking real crops.
 
-The repository includes a Vercel Python entry point at `api/index.py`. Set these Vercel environment variables before deploying:
+# Key Features
 
-- `HF_TOKEN`: token authorized for the gated Hugging Face model
-- `HF_MODEL_REPO`: model repository name, if different from the default
-- `FRONTEND_ORIGINS`: deployed frontend origin when the API is hosted separately
-- `NEXT_PUBLIC_AI_API_URL`: leave unset for same-origin Vercel API routing, or set it to the public URL of a separate backend
+Real-Time IoT Monitoring: Collects live environmental and soil data—including soil pH, nitrogen, phosphorus, soil moisture, temperature, humidity, light intensity, and wind speed—and reflects them instantly in the 3D digital twin dashboard.
 
-The Vercel function is useful for routing and health checks, but the Torch/ResNet model download and cold-start inference may exceed Vercel function size, timeout, or memory limits. For production AI analysis, deploy the `backend` directory as a persistent Python service on Render, Railway, or a GPU-capable host and set `NEXT_PUBLIC_AI_API_URL` to that service URL.
+Smart Automated Irrigation: Uses machine learning and AI decision models to analyze soil and weather metrics, identify the optimal watering schedule, and automatically activate the irrigation system.
+
+AI Plant Health & Disease Detection: Features an integrated diagnostic module (Papaya AI Diagnostic Laboratory) that analyzes leaf and plant images to identify diseases (such as Papaya Bacterial Spot), assess risk levels, and generate a visual health score.
+
+Interactive Virtual Simulation: Syncs with real-world time, location, and weather conditions while allowing users to simulate scenarios like nitrogen deficiency, heavy rainfall, and wind stress virtually.
+
+# Impact
+By shifting trial-and-error testing from physical crops to a synchronized virtual environment, PlantTwin AI helps reduce water waste, prevent disease-related crop loss, and save time, money, and land resources.
